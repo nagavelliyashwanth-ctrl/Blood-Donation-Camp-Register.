@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blood Donation Camp Register</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#eef4f8;color:#18324a;font-family:Arial,Helvetica,sans-serif}
+    main{width:min(100% - 32px,760px);margin:40px auto;padding:0 0 32px}
+    .eyebrow{color:#07528b;font-size:12px;font-weight:bold;letter-spacing:.12em}
+    h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:8px 0 18px}
+    .notice{padding:14px 16px;border-left:5px solid #d28a18;background:#fff7e8;border-radius:8px;line-height:1.5}
+    section{margin-top:18px;padding:22px;background:white;border:1px solid #d8e3eb;border-radius:14px;box-shadow:0 8px 24px #18324a12}
+    h2{margin:0 0 16px;font-size:20px}
+    form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+    label{display:grid;gap:7px;font-size:14px;font-weight:bold}
+    input,select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #c8d6e0;border-radius:8px;font:inherit}
+    button{min-height:42px;padding:0 15px;border:0;border-radius:8px;background:#07528b;color:white;font-weight:bold;cursor:pointer}
+    button:hover{background:#063f6b}
+    .message{color:#07528b;font-weight:bold}
+    table{width:100%;border-collapse:collapse;text-align:left}
+    th,td{padding:10px;border-bottom:1px solid #d8e3eb}
+    th{background:#07528b;color:white}
+    @media(max-width:620px){form{grid-template-columns:1fr}section{padding:18px}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">CAMP VOLUNTEER REGISTER</p>
+    <h1>Blood Donation Camp Register</h1>
+    <p class="notice">Medical eligibility is decided by qualified camp staff. This register does not assess eligibility.</p>
+    <section>
+      <h2>Register volunteer</h2>
+      <form method="post" action="/register">
+        <label>Name<input name="name" required maxlength="80"></label>
+        <label>Contact<input name="contact" required maxlength="80"></label>
+        <button>Register and assign token</button>
+      </form>
+    </section>
+    <section>
+      <h2>Update attendance</h2>
+      <form method="post" action="/attendance">
+        <label>Token<input name="token" required placeholder="D001"></label>
+        <label>Status<select name="status"><option>Present</option><option>Absent</option></select></label>
+        <button>Save attendance</button>
+      </form>
+    </section>
+    <section>
+      <h2>Token list and attendance summary</h2>
+      <p>After an action, the page shows the current token list and counts.</p>
+    </section>
+  </main>
+</body>
+</html>
